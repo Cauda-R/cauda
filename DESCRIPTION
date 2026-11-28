@@ -1,6 +1,6 @@
 Package: cauda
 Title: Causal Automated Unified Data Analysis
-Version: 0.0.0.9000
+Version: 0.1.0
 Authors@R:
     person("Aadi", "Soni", , "mr.aadi.soni@gmail.com", role = c("aut", "cre"))
 Description: Two independent toolkits for causal analysis. The first
