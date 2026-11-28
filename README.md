@@ -5,6 +5,8 @@
 **Status:** In active development. See [Known Issues](#known-issues) below — some functions in this repository are not currently working.
 **License:** MIT
 
+**Validation:** `validation/synthetic_dags/synthetic_validation.R` checks the graph, discrimination, and testing components against synthetic graphs whose correct answers were written by hand first (12 of 12 checks pass; results in `synthetic_validation_results.csv`).
+
 ---
 
 ## 1. Literature → DAG → Empirical Test pipeline

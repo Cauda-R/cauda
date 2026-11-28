@@ -1,0 +1,13 @@
+"part","check","expected","observed","pass"
+"A_structure","chain3","X _||_ Z | Y","X _||_ Z | Y",TRUE
+"A_structure","fork3","B _||_ C | A","B _||_ C | A",TRUE
+"A_structure","collider","B _||_ C | ","B _||_ C | ",TRUE
+"A_structure","triangle","","",TRUE
+"A_structure","chain4","W _||_ Y | X; W _||_ Z | Y; X _||_ Z | Y","W _||_ Y | X; W _||_ Z | Y; X _||_ Z | Y",TRUE
+"A_structure","confounded_mediator","M _||_ Z | X; X _||_ Y | M,Z","M _||_ Z | X; X _||_ Y | M,Z",TRUE
+"B_discrimination","markov_equivalent_not_discriminating","0 discriminating","0 discriminating",TRUE
+"B_discrimination","chain_vs_collider_discriminates","both theories' implications discriminating","chain,collider",TRUE
+"B_discrimination","missing_variable_reported_not_evaluable","reported not evaluable, not discriminating","not_evaluable reported: TRUE",TRUE
+"C_statistics","type_I_rate_true_implication(alpha=0.05, n=200, 500 reps)","approx 0.05 (0.03-0.07)","0.052",TRUE
+"C_statistics","power_violated_implication(direct effect 0.3, n=200, 500 reps)",">= 0.80","0.914",TRUE
+"C_statistics","unmapped_variable_reported_untestable","n_tested 0, n_untestable 1","n_tested 0, n_untestable 1",TRUE
