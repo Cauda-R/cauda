@@ -83,6 +83,10 @@ cons  <- cauda.consensus(data)    # structure learned across several bnlearn alg
 ## Installation
 
 ```r
+# the archived release described in the SoftwareX paper:
+remotes::install_github("Cauda-R/cauda@v0.1.0")
+
+# or the latest development version:
 remotes::install_github("Cauda-R/cauda")
 ```
 
@@ -96,7 +100,7 @@ remotes::install_github("Cauda-R/cauda", force = TRUE)
 ### OpenAI setup (required for the extraction/critique/synthesis pipeline only)
 
 1. Create a key at <https://platform.openai.com/api/keys>.
-2. `Sys.setenv(OPENAI_API_KEY = "sk-your-actual-key")`, or add it to a `.Renviron` file, which `cauda.extract()` and `cauda.critique()` read automatically.
+2. `Sys.setenv(OPENAI_API_KEY = "sk-your-actual-key")`, or add it to a `.Renviron` file, which `cauda.extract()`, `cauda.critique()`, and `cauda.synthesize()` read automatically. All other functions run offline (node merging in `cauda.claims_to_dag()` uses the model when a key is set and an offline edit-distance fallback otherwise).
 3. Add a payment method at <https://platform.openai.com/account/billing> and set a usage limit.
 
 The tabular causal-discovery functions in Section 2 above do not call OpenAI and don't need a key.
@@ -110,7 +114,7 @@ The tabular causal-discovery functions in Section 2 above do not call OpenAI and
 
 A previous version of this package also exported `cauda.analyze_papers()`, `cauda.batch_process()`, `cauda.papers_summary()`, `cauda.papers_metrics()`, `cauda.papers_anomalies()`, and `cauda.papers_quality_gates()` (in `R/01-paper-core.R` and `R/02-paper.R`). These were never a working implementation — `cauda.batch_process()` was a stub that returned an empty result regardless of input, and the metrics it fed into were hardcoded rather than computed — and calling any of them referenced two other functions, `extract_claims_batch()` and `evaluate_single_paper_v2()`, that did not exist anywhere in the package. Nothing else in the package (including the Shiny app) depended on them, so they have been removed rather than fixed in place; use the pipeline in Section 1 above instead, which is what actually produced every result in the paper.
 
-The `testthat` suite in `tests/testthat/` covers quote verification, node-label canonicalization, JSON parsing, claim-to-DAG construction, `cauda.dagitty()` (including the cross-graph comparison by d-separation and its not-evaluable handling), and `cauda.test_implications()`. It does not cover the live OpenAI extraction call, the tabular causal-discovery functions in Section 2, or the Shiny app, and a clean-install end-to-end check on a second machine has not been done. Run it with `devtools::test()`. An older `tests/test-extraction.R`, which asserted a stale `claim_type` schema, was removed earlier.
+The `testthat` suite in `tests/testthat/` covers quote verification, node-label canonicalization, JSON parsing, claim-to-DAG construction, `cauda.dagitty()` (including the cross-graph comparison by d-separation and its not-evaluable handling), and `cauda.test_implications()`. It does not cover the live OpenAI extraction call, the tabular causal-discovery functions in Section 2, or the Shiny app, and the install check was done only on macOS: a clean-library install of the v0.1.0 tag (R 4.6.0, Apple silicon) passed the suite (39 test blocks, 92 assertions, no failures) and ran an offline end-to-end example; Windows and Linux have not been tested. Run it with `devtools::test()`. An older `tests/test-extraction.R`, which asserted a stale `claim_type` schema, was removed earlier.
 
 ---
 

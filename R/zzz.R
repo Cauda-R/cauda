@@ -5,7 +5,10 @@
 
   # Just print ready message
   cat("\n╔════════════════════════════════════════════════════════════════╗\n")
-  cat("║                  CAUDA v1.0 - Ready!                          ║\n")
+  ver <- tryCatch(as.character(utils::packageVersion(pkgname)), error = function(e) "")
+  banner <- formatC(paste0("CAUDA v", ver, " - Ready!"), width = -62, flag = "-")
+  banner <- paste0(strrep(" ", 18), banner)
+  cat("║", substr(banner, 1, 62), "║\n", sep = "")
   cat("╚════════════════════════════════════════════════════════════════╝\n\n")
   cat("✅ All functions loaded:\n")
   cat("   • cauda.extract()       - Extract causal claims (hybrid Module 0 + Cauda)\n")
