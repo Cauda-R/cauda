@@ -6,9 +6,10 @@
   # Just print ready message
   cat("\n╔════════════════════════════════════════════════════════════════╗\n")
   ver <- tryCatch(as.character(utils::packageVersion(pkgname)), error = function(e) "")
-  banner <- formatC(paste0("CAUDA v", ver, " - Ready!"), width = -62, flag = "-")
-  banner <- paste0(strrep(" ", 18), banner)
-  cat("║", substr(banner, 1, 62), "║\n", sep = "")
+  txt <- paste0("CAUDA v", ver, " - Ready!")
+  left <- (64 - nchar(txt)) %/% 2
+  line <- paste0(strrep(" ", left), txt, strrep(" ", 64 - nchar(txt) - left))
+  cat("║", line, "║\n", sep = "")
   cat("╚════════════════════════════════════════════════════════════════╝\n\n")
   cat("✅ All functions loaded:\n")
   cat("   • cauda.extract()       - Extract causal claims (hybrid Module 0 + Cauda)\n")

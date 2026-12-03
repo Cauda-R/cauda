@@ -34,3 +34,4 @@ jobs:
                                       reporter = "silent", stop_on_failure = FALSE))
           cat("test blocks:", nrow(r), " assertions:", sum(r$nb), " failed:", sum(r$failed), " errors:", sum(r$error), "\n")
           if (sum(r$failed) + sum(r$error) > 0) quit(status = 1)
+# retriggered after tests added
