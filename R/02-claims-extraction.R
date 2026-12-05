@@ -181,7 +181,7 @@ cauda.extract <- function(
     stop("OPENAI_API_KEY not set. Use Sys.setenv(OPENAI_API_KEY = 'sk-...')")
   }
 
-  # Truncate to ~60k chars (~45k tokens) leaving room for prompt + response
+  # Truncate to ~60k chars (~15k tokens) leaving room for prompt + response
   max_text_chars <- 60000
   if (nchar(text) > max_text_chars) {
     text <- substr(text, 1, max_text_chars)
